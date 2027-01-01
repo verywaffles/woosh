@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./index.css";
 import wooshIcon from "./assets/woosh.png";
+import darkWooshIcon from "./assets/woosh-dark.svg";
 import Blabbers from "./Blabbers.jsx";
 import MessagingHub from "./MessagingHub.jsx";
 import Explore from "./Explore.jsx";
@@ -10,6 +11,9 @@ import TheWoosh from "./TheWoosh.jsx";
 const API_URL = "https://woosh-api.duckdns.org";
 
 function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem("wooshTheme") === "dark" ? "dark" : "light");
+  const activeLogo = theme === "dark" ? darkWooshIcon : wooshIcon;
+  useEffect(() => { localStorage.setItem("wooshTheme", theme); }, [theme]);
   const [activePage, setActivePage] = useState("Wooshes");
   const [authPage, setAuthPage] = useState(() =>
     localStorage.getItem("wooshLoggedInUser") ? null : "splash"
@@ -2903,6 +2907,14 @@ color: "#111111",
             <p>Learn more about Woosh.</p>
           </header>
 
+          <section className="settings-section appearance-settings">
+            <div className="settings-section-heading"><h2>Appearance</h2><p>Choose how Woosh looks on this device.</p></div>
+            <div className="appearance-options" role="group" aria-label="Color theme">
+              <button type="button" className={theme === "light" ? "appearance-option active" : "appearance-option"} aria-pressed={theme === "light"} onClick={() => setTheme("light")}><span className="appearance-preview light-preview" aria-hidden="true" /><span><strong>Light</strong><small>Original Woosh look</small></span></button>
+              <button type="button" className={theme === "dark" ? "appearance-option active" : "appearance-option"} aria-pressed={theme === "dark"} onClick={() => setTheme("dark")}><span className="appearance-preview dark-preview" aria-hidden="true" /><span><strong>Dark</strong><small>Dark Woosh look</small></span></button>
+            </div>
+          </section>
+
           <section className="settings-section">
             <div className="settings-section-heading">
               <h2>About Woosh</h2>
@@ -2910,7 +2922,7 @@ color: "#111111",
             </div>
 
             <div className="about-hero">
-              <img src={wooshIcon} alt="Woosh logo" />
+              <img src={activeLogo} alt="Woosh logo" />
               <div>
                 <h3>woosh</h3>
                 <p>A place to share what's happening, keep up with people, and stay connected.</p>
@@ -3053,7 +3065,7 @@ color: "#111111",
       <div className="onboarding-page splash-page">
         <button className="guest-link" onClick={continueAsGuest}>Continue as guest</button>
         <div className="splash-brand" aria-label="Woosh">
-          <img src={wooshIcon} alt="" />
+          <img src={activeLogo} alt="" />
           <span>Woosh</span>
         </div>
       </div>
@@ -3065,7 +3077,7 @@ color: "#111111",
       <div className="onboarding-page">
         <button className="guest-link" onClick={continueAsGuest}>Continue as guest</button>
         <div className="onboarding-brand">
-          <img src={wooshIcon} alt="Woosh" />
+          <img src={activeLogo} alt="Woosh" />
           <span>Woosh</span>
         </div>
         <section className="auth-card onboarding-card">
@@ -3092,7 +3104,7 @@ color: "#111111",
       <div className="onboarding-page">
         <button className="guest-link" onClick={continueAsGuest}>Continue as guest</button>
         <div className="onboarding-brand">
-          <img src={wooshIcon} alt="Woosh" />
+          <img src={activeLogo} alt="Woosh" />
           <span>Woosh</span>
         </div>
         <section className="auth-card onboarding-card">
@@ -3119,10 +3131,10 @@ color: "#111111",
 
   // MAIN APP RESTORED
   return (
-    <div className="app">
+    <div className={`app theme-${theme}`} data-theme={theme}>
       <header className="topbar">
         <div className="brand">
-          <img src={wooshIcon} alt="Woosh" className="brand-icon" />
+          <img src={activeLogo} alt="Woosh" className="brand-icon" />
           <span className="brand-name">woosh</span>
         </div>
         <button type="button" className="mobile-menu-toggle"
