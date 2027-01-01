@@ -3165,3 +3165,18 @@ flex-direction: column;
 .theme-dark .appearance-option.active { border-color:#c8d0da; box-shadow:0 0 0 1px #c8d0da inset; }
 .theme-dark .appearance-option small { color:#b8bec7; }
 @media(max-width:600px){.appearance-options{grid-template-columns:1fr;padding:14px 16px 18px;}}
+
+/* Sharing and first-run discovery */
+.empty-feed-actions { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px; margin-top:18px; }
+.invite-settings-body { padding:18px 24px 22px; }
+.invite-settings-body p { margin:0 0 14px; color:#62666d; line-height:1.6; }
+.profile-share-button { margin-left:8px; }
+.theme-dark .invite-settings-body p { color:#b8bec7; }
+.theme-dark .empty-feed-actions .edit-profile-button { background:#242930; border-color:#454c55; color:#f1f3f5; }
+.theme-dark .empty-feed-actions .post-button { background:#f1f3f5; color:#151719; }
+@media(max-width:600px) {
+  .empty-feed-actions { flex-direction:column; align-items:stretch; }
+  .empty-feed-actions button { width:100%; }
+  .invite-settings-body { padding:14px 16px 18px; }
+  .profile-share-button { margin:8px 0 0; }
+}
