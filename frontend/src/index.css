@@ -3180,3 +3180,131 @@ flex-direction: column;
   .invite-settings-body { padding:14px 16px 18px; }
   .profile-share-button { margin:8px 0 0; }
 }
+
+
+/* Dark-mode modal and profile action polish */
+.edit-profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  margin-top: 13px;
+  padding: 8px 14px;
+  border: 1px solid #cfd3d9;
+  border-radius: 9px;
+  background: #fff;
+  color: #24282d;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.edit-profile-button:hover {
+  background: #f4f6f8;
+  border-color: #aeb5be;
+}
+.edit-profile-button:focus-visible {
+  outline: 2px solid #7aa7ff;
+  outline-offset: 2px;
+}
+.edit-profile-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+.theme-dark .profile-header {
+  background: #1a1d21;
+  border-color: #343940;
+  color: #f1f3f5;
+}
+.theme-dark .profile-display-name,
+.theme-dark .profile-bio {
+  color: #f1f3f5;
+}
+.theme-dark .profile-username {
+  color: #aeb6c1;
+}
+.theme-dark .edit-profile-button {
+  background: #252a31;
+  border-color: #59616c;
+  color: #f1f3f5;
+}
+.theme-dark .edit-profile-button:hover {
+  background: #303741;
+  border-color: #788391;
+}
+.theme-dark .profile-edit-card,
+.theme-dark .profile-image-editors {
+  background: #1a1d21;
+  border-color: #343940;
+  color: #f1f3f5;
+}
+.theme-dark .profile-edit-card input,
+.theme-dark .profile-edit-card textarea {
+  background: #121519;
+  border-color: #454c55;
+  color: #f1f3f5;
+}
+.theme-dark .profile-edit-card input:focus,
+.theme-dark .profile-edit-card textarea:focus {
+  border-color: #9aa9bb;
+}
+.theme-dark .profile-edit-actions button:first-child {
+  background: #f1f3f5;
+  border: 1px solid #f1f3f5;
+  color: #151719;
+}
+.theme-dark .profile-edit-actions button:last-child {
+  background: #252a31;
+  border-color: #59616c;
+  color: #f1f3f5;
+}
+.theme-dark .profile-edit-actions button:last-child:hover {
+  background: #303741;
+}
+.theme-dark .group-modal-header,
+.theme-dark .group-setting-section {
+  color: #f1f3f5;
+}
+.theme-dark .group-modal-header h2,
+.theme-dark .group-setting-section h3 {
+  color: #f1f3f5;
+}
+.theme-dark .group-setting-section p,
+.theme-dark .group-input-hint {
+  color: #aeb6c1;
+}
+.theme-dark .group-modal-close {
+  color: #e5e9ef;
+  border-color: #4b535e;
+  background: #252a31;
+}
+.theme-dark .group-setting-row input,
+.theme-dark .group-setting-section input {
+  background: #121519;
+  border-color: #454c55;
+  color: #f1f3f5;
+}
+.theme-dark .dm-search-modal {
+  background: #1a1d21;
+  border-color: #454c55;
+  color: #f1f3f5;
+}
+.theme-dark .dm-search-modal h2,
+.theme-dark .dm-search-modal h3 {
+  color: #f1f3f5;
+}
+.theme-dark .dm-search-modal .dm-search-close {
+  color: #c5ccd5;
+}
+.theme-dark .dm-search-modal .dm-search-close:hover {
+  background: #303741;
+  color: #fff;
+}
+.theme-dark .dm-search-modal .dm-search-result {
+  color: #f1f3f5;
+}
+.theme-dark .dm-search-modal .dm-search-result:hover {
+  background: #303741;
+}
