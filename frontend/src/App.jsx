@@ -986,6 +986,8 @@ const leaveGroup = async () => {
     if (!match) return;
     const usernameFromUrl = decodeURIComponent(match[1]);
     loadProfile(usernameFromUrl);
+    // This is an intentional one-time handler for a shared profile URL.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const shareCurrentProfile = async () => {
