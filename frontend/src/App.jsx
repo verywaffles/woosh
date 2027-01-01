@@ -1842,11 +1842,11 @@ const leaveGroup = async () => {
     overflowY: "auto",
     boxSizing: "border-box",
     padding: 28,
-    border: "2px solid #808080",
+    border: theme === "dark" ? "1px solid #454c55" : "1px solid #d8dce2",
     borderRadius: 16,
-    background: "#ffffff",
-color: "#111111",
-    boxShadow: "var(--shadow)",
+    background: theme === "dark" ? "#1a1d21" : "#ffffff",
+    color: theme === "dark" ? "#f1f3f5" : "#111111",
+    boxShadow: "0 20px 60px rgba(0, 0, 0, 0.35)",
   }}
   onClick={(event) => event.stopPropagation()}
 >
@@ -2386,10 +2386,10 @@ color: "#111111",
     overflowY: "auto",
     boxSizing: "border-box",
     padding: 28,
-    border: "1px solid #ccc",
+    border: theme === "dark" ? "1px solid #454c55" : "1px solid #d8dce2",
     borderRadius: 16,
-    background: "#fff",
-    color: "#111",
+    background: theme === "dark" ? "#1a1d21" : "#ffffff",
+    color: theme === "dark" ? "#f1f3f5" : "#111111",
     boxShadow: "0 20px 60px rgba(0, 0, 0, 0.35)",
   }}
   onClick={(event) => event.stopPropagation()}
