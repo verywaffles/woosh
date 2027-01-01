@@ -16,7 +16,7 @@ function App() {
   useEffect(() => { localStorage.setItem("wooshTheme", theme); }, [theme]);
   const [activePage, setActivePage] = useState("Wooshes");
   const [authPage, setAuthPage] = useState(() =>
-    localStorage.getItem("wooshLoggedInUser") ? null : "splash"
+    localStorage.getItem("wooshLoggedInUser") || /^\/@[^/]+$/.test(window.location.pathname) ? null : "splash"
   );
   const [showComposer, setShowComposer] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -65,6 +65,7 @@ function App() {
   const [currentProfile, setCurrentProfile] = useState(null);
   const [profileLoading, setProfileLoading] = useState(false);
   const [followBusy, setFollowBusy] = useState(false);
+  const [profileShareCopied, setProfileShareCopied] = useState(false);
 
   const [editingProfile, setEditingProfile] = useState(false);
   const [editDisplayName, setEditDisplayName] = useState("");
@@ -978,6 +979,39 @@ const leaveGroup = async () => {
     );
 
     await loadProfile(cleanUsername);
+  };
+
+  useEffect(() => {
+    const match = window.location.pathname.match(/^\/@([^/]+)$/);
+    if (!match) return;
+    const usernameFromUrl = decodeURIComponent(match[1]);
+    loadProfile(usernameFromUrl);
+  }, []);
+
+  const shareCurrentProfile = async () => {
+    if (!currentProfile?.username) return;
+    const profileUrl = `${window.location.origin}/@${encodeURIComponent(currentProfile.username)}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: `@${currentProfile.username} on Woosh`, url: profileUrl });
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(profileUrl);
+        setProfileShareCopied(true);
+        window.setTimeout(() => setProfileShareCopied(false), 2200);
+      } else {
+        window.prompt("Copy this profile link:", profileUrl);
+      }
+    } catch (error) {
+      if (error?.name !== "AbortError") {
+        try {
+          await navigator.clipboard.writeText(profileUrl);
+          setProfileShareCopied(true);
+          window.setTimeout(() => setProfileShareCopied(false), 2200);
+        } catch {
+          window.prompt("Copy this profile link:", profileUrl);
+        }
+      }
+    }
   };
 
   const closeProfile = () => {
@@ -2511,6 +2545,10 @@ color: "#111111",
               </button>
             )}
 
+            <button className="edit-profile-button profile-share-button" onClick={shareCurrentProfile}>
+              {profileShareCopied ? "Link copied" : "Share profile"}
+            </button>
+
             {isOwnProfile && !editingProfile && (
               <button
                 className="edit-profile-button"
@@ -2915,6 +2953,28 @@ color: "#111111",
             </div>
           </section>
 
+          <section className="settings-section invite-settings">
+            <div className="settings-section-heading">
+              <h2>Bring people to Woosh</h2>
+              <p>Woosh is better when the people you care about are here.</p>
+            </div>
+            <div className="invite-settings-body">
+              <p>Invite someone to join the conversation and help the community grow.</p>
+              <button type="button" className="edit-profile-button" onClick={async () => {
+                const inviteUrl = window.location.origin;
+                try {
+                  if (navigator.share) await navigator.share({ title: "Join me on Woosh", text: "Let's connect on Woosh.", url: inviteUrl });
+                  else if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(inviteUrl);
+                    alert("Woosh link copied!");
+                  } else window.prompt("Copy the Woosh link:", inviteUrl);
+                } catch (error) {
+                  if (error?.name !== "AbortError") window.prompt("Copy the Woosh link:", inviteUrl);
+                }
+              }}>Invite someone</button>
+            </div>
+          </section>
+
           <section className="settings-section">
             <div className="settings-section-heading">
               <h2>About Woosh</h2>
@@ -3046,7 +3106,17 @@ color: "#111111",
           ) : (feedMode === "main" ? wooshes : followingWooshes).length === 0 ? (
             <div className="page-placeholder">
               <h2>{feedMode === "main" ? "Welcome to WOOSH" : "Your Following feed is quiet"}</h2>
-              <p>{feedMode === "main" ? "Your feed will appear here." : "Follow some accounts to see their latest Wooshes here."}</p>
+              <p>{feedMode === "main" ? "Your feed will appear here. Explore the community or share the first Woosh." : "Follow some accounts to see their latest Wooshes here."}</p>
+              <div className="empty-feed-actions">
+                {feedMode === "main" ? (
+                  <>
+                    <button type="button" className="post-button" onClick={() => setActivePage("Explore")}>Discover people</button>
+                    {loggedInUser && <button type="button" className="edit-profile-button" onClick={() => setShowComposer(true)}>Write a Woosh</button>}
+                  </>
+                ) : (
+                  <button type="button" className="post-button" onClick={() => setActivePage("Explore")}>Find people to follow</button>
+                )}
+              </div>
             </div>
           ) : (feedMode === "main" ? wooshes : followingWooshes).map(renderWoosh)}
         </div>
